@@ -1,0 +1,53 @@
+:root {
+  --paper: #e8e8e6;
+  --surface: #dbdbd9;
+  --ink: #1d1a1b;
+  --muted: #4c4849;
+  --line: #c3c2c0;
+  --accent: #2440a8;
+  --texture-strength: 0.055;
+  --pen-mix: 62%;
+  --texture-lit: 0.45;
+}
+
+.dark {
+  --paper: #141416;
+  --surface: #222226;
+  --ink: #ececee;
+  --muted: #ababb1;
+  --line: #37373d;
+  --accent: #9db0ff;
+  --texture-strength: 0.035;
+  --pen-mix: 100%;
+  --texture-lit: 0.5;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+
+  --font-sans: var(--font-body), ui-sans-serif, sans-serif;
+  --font-display: var(--font-heading), Georgia, serif;
+
+  --text-*: initial;
+  --text-display: clamp(3.5rem, 8vw, 6.75rem);
+  --text-display--line-height: 1;
+  --text-title: 2rem;
+  --text-title--line-height: 1.2;
+  --text-section: clamp(2.75rem, 5.5vw, 4.5rem);
+  --text-section--line-height: 1.05;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+
+  --radius-*: initial;
+  --radius-base: 3px;
+}

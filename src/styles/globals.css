@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./motion.css";
+@import "./ink.css";
+@import "./effects.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    /* Paper sits on the root, so the texture can lie between it and the page. */
+    background-color: var(--paper);
+  }
+  body {
+    @apply font-sans text-body text-ink antialiased;
+  }
+  /* Pen flicks in the paper: barely there, until the pointer passes over them. */
+  body::before,
+  .pointer-light {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--ink);
+    opacity: var(--texture-strength);
+    mask-image: url("/texture.svg");
+    mask-size: 240px 240px;
+  }
+  .pointer-light {
+    display: none;
+  }
+  @media (pointer: fine) {
+    .pointer-light {
+      display: block;
+      background-color: var(--accent);
+      opacity: var(--texture-lit);
+      mask-image:
+        url("/texture.svg"),
+        radial-gradient(
+          14rem at var(--pointer-x, -30rem) var(--pointer-y, -30rem),
+          #000,
+          transparent
+        );
+      mask-size:
+        240px 240px,
+        100% 100%;
+      mask-composite: intersect;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* The only three heading styles on the site. */
+  .page-title {
+    @apply font-display text-display;
+    letter-spacing: -0.01em;
+  }
+  .section-title {
+    @apply font-display text-section;
+  }
+  .item-title {
+    @apply font-display text-title;
+  }
+
+  .prose {
+    @apply text-muted;
+  }
+  .prose > * + * {
+    margin-top: 1.25rem;
+  }
+  .prose :is(h2, h3) {
+    @apply font-display text-title text-ink;
+    margin-top: 2.5rem;
+  }
+  .prose :is(ul, ol) {
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.5rem;
+  }
+  .prose a {
+    @apply text-accent underline decoration-wavy decoration-1 underline-offset-4;
+  }
+  .prose strong {
+    @apply text-ink;
+  }
+  .prose blockquote {
+    @apply border-l-2 border-line pl-4;
+  }
+  .prose img {
+    @apply h-auto w-full rounded-base;
+  }
+}
+
+/*
+ * On a phone the first screen is exactly the hero: the words take what they need, sized to the
+ * screen, and the drawing fills the rest. Unlayered, so it wins over the utilities it adjusts.
+ */
+@media (width < 48rem) {
+  .hero-fit {
+    display: flex;
+    flex-direction: column;
+    /* The viewport less the space above the hero, and as much again below. */
+    min-height: calc(100svh - 2rem);
+    gap: 0.5rem;
+  }
+  .hero-portrait {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    min-height: 9rem;
+    container-type: size;
+  }
+  .hero-drawing {
+    /* As wide as fits both ways; 1.02 is the artwork's width over its height. */
+    width: min(100cqw, 102cqh, 28rem);
+  }
+  .hero-words {
+    gap: clamp(0.5rem, 1.8svh, 1.25rem);
+  }
+  .hero-words .page-title {
+    font-size: clamp(2.5rem, 8svh, 4rem);
+  }
+  .hero-words strong {
+    font-size: clamp(1.5rem, 4.2svh, 2rem);
+  }
+  .hero-words p {
+    font-size: clamp(0.9375rem, 2.3svh, 1.125rem);
+    line-height: 1.5;
+  }
+  .hero-words .depth-line {
+    font-size: clamp(0.75rem, 3.6vw, 0.875rem);
+  }
+}
+
+/* The narrowest phones: keep the head clear of the menu button. */
+@media (width < 22.5rem) {
+  .hero-drawing {
+    width: min(68vw, 102cqh);
+  }
+}

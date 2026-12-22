@@ -1,0 +1,110 @@
+/* Ink that answers the reader: selecting, hovering and reading. */
+
+/* Links that leave the site say so before you click. */
+a[target="_blank"],
+a[target="_blank"] * {
+  cursor:
+    url("/cursor-out.svg") 16 16,
+    pointer;
+}
+
+/* The pen under the selected words, which take its ink. */
+.marker-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+html.ink-select ::selection {
+  color: var(--mark, var(--accent));
+  background: transparent;
+}
+html.ink-select :is(input, textarea)::selection {
+  color: HighlightText;
+  background: Highlight;
+}
+
+/* A phrase the pen goes back to underline. */
+.marked {
+  position: relative;
+  display: inline-block;
+  color: var(--ink);
+  background: none;
+}
+.marked::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.2rem;
+  height: 0.5rem;
+  background: var(--mark, var(--accent));
+  mask: var(--stroke-under) center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+.marked[data-seen]::after {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marked::after {
+    transition: clip-path 900ms 400ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .marker-stroke {
+    stroke-dasharray: 1 1;
+    animation: stroke-on 320ms ease-out both;
+  }
+
+  .pixel {
+    transform-box: fill-box;
+    filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 55%, transparent));
+    transform-origin: center;
+    transition: scale 150ms;
+  }
+  .pixel:hover {
+    scale: 1.18;
+  }
+
+  [data-reveal="hidden"] .pixel {
+    opacity: 0;
+  }
+  [data-reveal="shown"] .pixel {
+    animation: pixel-in 300ms calc(400ms + var(--i) * 30ms) both;
+  }
+  /* Line boil: what you point at is redrawn, frame by frame, like a drawn cartoon. */
+  @media (hover: hover) {
+    :is(a, button):hover {
+      animation: boil 420ms steps(1) infinite;
+    }
+  }
+}
+
+@keyframes stroke-on {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes pixel-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+@keyframes boil {
+  0% {
+    filter: url("#boil-1");
+  }
+  33% {
+    filter: url("#boil-2");
+  }
+  66% {
+    filter: url("#boil-3");
+  }
+}

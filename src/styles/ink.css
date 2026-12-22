@@ -1,0 +1,176 @@
+/* The site's own controls: every edge, underline and divider is a pen stroke. */
+:root {
+  --shape-button: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20200%2050'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M6%205C50%201%20150%203%20193%202C200%203%20198%2012%20199%2026C200%2040%20199%2048%20190%2047C140%2049%2060%2046%208%2049C1%2048%202%2040%201%2027C0%2014%200%206%206%205Z'%2F%3E%3C%2Fsvg%3E");
+  --shape-frame: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20160%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M8%201C50%200%20110%202%20150%201C158%201%20159%206%20159%2012C160%2040%20158%2070%20159%2090C159%2098%20154%2099%20148%2099C100%20100%2056%2098%2010%2099C3%2099%201%2095%201%2088C0%2062%202%2036%201%2011C1%204%205%202%2014%202'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20vector-effect%3D'non-scaling-stroke'%2F%3E%3C%2Fsvg%3E");
+  --stroke-under: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%208'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M2%205C22%202%2040%206%2058%204S86%202%2098%205'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20vector-effect%3D'non-scaling-stroke'%2F%3E%3C%2Fsvg%3E");
+  --stroke-loop: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%2060'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M24%209C56%200%2094%208%2096%2029C98%2050%2062%2058%2038%2055C14%2052%202%2042%205%2028C9%2013%2030%206%2068%209'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20vector-effect%3D'non-scaling-stroke'%2F%3E%3C%2Fsvg%3E");
+  --stroke-drop: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%206%20240%27%3E%3Cpath%20d%3D%27M3%200Q1%2030%203%2060T3%20120T3%20180T3%20240%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --stroke-drop-ahead: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%206%20240%27%3E%3Cpath%20d%3D%27M3%200Q1%2030%203%2060T3%20120T3%20180T3%20240%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-dasharray%3D%276%209%27%2F%3E%3C%2Fsvg%3E");
+  --stroke-rule: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20240%206'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%203Q30%201%2060%203T120%203T180%203T240%203'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1'%20stroke-linecap%3D'round'%20vector-effect%3D'non-scaling-stroke'%2F%3E%3C%2Fsvg%3E");
+}
+
+@layer components {
+  .ink-button,
+  .ink-under,
+  .ink-loop {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ink-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ink);
+    mask: var(--shape-button) center / 100% 100% no-repeat;
+    transition:
+      background-color 200ms,
+      rotate 200ms;
+  }
+  .ink-button:hover::before {
+    background: var(--accent);
+    rotate: -1.2deg;
+  }
+
+  .ink-under::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.3rem;
+    height: 0.5rem;
+    background: var(--accent);
+    mask: var(--stroke-under) center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 350ms ease-out;
+  }
+  .ink-under:hover::after,
+  .ink-under:focus-visible::after,
+  .ink-under-on::after {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .ink-loop::after {
+    content: "";
+    position: absolute;
+    inset: 0.2rem 0;
+    z-index: -1;
+    background: var(--accent);
+    mask: var(--stroke-loop) center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 400ms ease-out;
+  }
+  .ink-loop:hover::after,
+  .ink-loop[aria-pressed="true"]::after {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .ink-frame {
+    position: relative;
+  }
+  .ink-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--muted);
+    mask: var(--shape-frame) center / 100% 100% no-repeat;
+  }
+
+  .ink-rule {
+    position: relative;
+  }
+  .ink-rule::before {
+    content: "";
+    position: absolute;
+    inset: -3px 0 auto;
+    height: 6px;
+    background: var(--muted);
+    opacity: 0.6;
+    mask: var(--stroke-rule) left center / 240px 6px repeat-x;
+  }
+
+  /* A line across the layers, a dot at each: solid ink, then dashes towards the next one. */
+  .depth-line li {
+    position: relative;
+    padding-top: 1.25rem;
+    line-height: 1.35;
+  }
+  .depth-line li::before {
+    content: "";
+    position: absolute;
+    top: 0.3125rem;
+    left: 0.75rem;
+    right: -0.25rem;
+    height: 6px;
+    background: var(--ink);
+    mask: var(--stroke-rule) left center / 240px 6px repeat-x;
+  }
+  .depth-line li:nth-last-child(2)::before {
+    height: 2px;
+    top: 0.4375rem;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 11px);
+    mask: none;
+  }
+  .depth-line li:last-child::before {
+    display: none;
+  }
+  .depth-line li::after {
+    content: "";
+    position: absolute;
+    top: 0.125rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50% 45% 55% 48%;
+    background: var(--ink);
+  }
+  .depth-line li:last-child::after {
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+
+  /* A pen stroke running down the side of a list, with a dot at each entry. */
+  .ink-spine {
+    position: relative;
+    padding-inline-start: 2.5rem;
+  }
+  .ink-spine::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0.25rem;
+    width: 6px;
+    background: var(--ink);
+    mask: var(--stroke-drop) center top / 6px 240px repeat-y;
+  }
+  /* Where the pen has not been yet. */
+  .ink-spine-ahead::before {
+    background: var(--accent);
+    mask-image: var(--stroke-drop-ahead);
+  }
+  .ink-spine::after {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    left: 0.0625rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50% 45% 55% 48%;
+    background: var(--ink);
+  }
+  .ink-spine-ahead::after {
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+}
+
+/* Where the drawn scrollbar is running, the system one steps aside. */
+html.ink-scroll {
+  scrollbar-width: none;
+}
+html.ink-scroll::-webkit-scrollbar {
+  display: none;
+}
+/* Small scrolling areas keep a quiet native bar in the same ink. */
+* {
+  scrollbar-color: var(--line) transparent;
+}
