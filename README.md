@@ -1,24 +1,48 @@
-<div align="center">
-    <a href="https://portfolio-tamertawfik.vercel.app/"><h1 align="center">Ahmed Naoum</h1></a>
-    
-My portfolio website, built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), [Upstash](https://upstash.com), [Contentlayer](https://www.contentlayer.dev/) and deployed to [Vercel](https://vercel.com/).
+# ahmednaoum.dev
 
-</div>
+The portfolio of Ahmed Naoum, product engineer. The home page is one drawn line that starts at the portrait and runs through every section to the signature.
 
-<br/>
+Built with Next.js, React, Tailwind CSS and Content Collections, deployed on Vercel.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/upstash/clone?demo-title=Next.js%20Portfolio%20with%20Pageview%20Counter&demo-description=Portfolio%20site%20with%20pageview%20counter%2C%20built%20with%20Next.js%2013%20App%20Router%2C%20Contentlayer%2C%20and%20Upstash%20Redis.&demo-url=https%3A%2F%2Fchronark.com%2F&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F1DA8n5a6WaP9p1FXf9LmUY%2Fc6264fa2732355787bf657df92dda8a1%2FCleanShot_2023-04-17_at_14.17.37.png&project-name=Next.js%20Portfolio%20with%20Pageview%20Counter&repository-name=nextjs-portfolio-pageview-counter&repository-url=https%3A%2F%2Fgithub.com%2Fchronark%2Fchronark.com&from=templates&integration-ids=oac_V3R1GIpkoJorr6fqyiwdhl17)
+## Run it
 
-## Running Locally
+Needs Node 22 or later and pnpm.
 
-```sh-session
-git clone https://github.com/ahmdeNaoumDev/ahmednaoum.dev
-cd portfolio
+```sh
+pnpm install
+pnpm dev
 ```
 
-Then install dependencies and run the development server:
+The site is then on http://localhost:3000.
 
-```sh-session
-npm install
-npm run dev
+## Environment
+
+Only the public analytics page needs variables. Copy `.env.example` to `.env.local` and fill it in; without them the page says it is not connected. Web Analytics must also be enabled on the Vercel project.
+
+## Check it
+
+```sh
+pnpm format
+pnpm lint && pnpm typecheck && pnpm test && pnpm check:arch && pnpm build
 ```
+
+## Change the content
+
+| What                    | Where                            |
+| ----------------------- | -------------------------------- |
+| Project                 | `content/projects/*.mdx`         |
+| Blog post               | `content/blogs/*.mdx`            |
+| Work experience         | `src/modules/experience/data.ts` |
+| Skills and education    | `src/modules/profile/`           |
+| Links, email, job title | `src/lib/site.ts`                |
+| CV                      | `public/ahmed-naoum-cv.pdf`      |
+
+A project or post shows once it has `published: true`; `content-collections.ts` lists the fields. A project on the home page also needs a `featured` number and a drawing in `src/modules/projects/drawings.ts`.
+
+## How it is built
+
+See [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## License
+
+[MIT](LICENSE). The fonts in `assets/fonts` have their own license (`OFL.txt`).
